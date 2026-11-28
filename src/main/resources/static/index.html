@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Online Judge</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">⚡ Mini Online Judge</div>
+
+        <div class="nav-links">
+            <button id="problems-nav">Problems</button>
+            <button id="submissions-nav">Submissions</button>
+        </div>
+    </nav>
+
+    <main class="container">
+
+        <!-- PAGE 1: PROBLEMS DASHBOARD -->
+        <section id="problems-page">
+            <section class="hero">
+                <h1>Practice. Code. Submit.</h1>
+                <p>Solve coding problems and get instant results.</p>
+            </section>
+
+            <section class="problems-section">
+                <div class="section-header">
+                    <h2>Problems</h2>
+                    <span id="problem-count">Loading...</span>
+                </div>
+
+                <div id="problems-container">
+                    <p class="loading">Loading problems...</p>
+                </div>
+            </section>
+        </section>
+
+        <!-- PAGE 2: PROBLEM DETAILS -->
+        <section id="problem-page" hidden>
+            <button id="back-to-problems" class="back-btn">
+                ← Back to Problems
+            </button>
+
+            <div class="problem-detail-card">
+                <h1 id="detail-title"></h1>
+                <span id="detail-difficulty" class="difficulty"></span>
+                <p id="detail-description"></p>
+            </div>
+
+            <h2 class="editor-heading">Write Your Java Code</h2>
+
+            <textarea
+                id="code-editor"
+                placeholder="Write your Java code here..."
+                spellcheck="false"
+            ></textarea>
+
+            <div class="submit-section">
+                <input 
+                    id="submit-user-id" 
+                    type="number" 
+                    min="1" 
+                    value="1" 
+                    placeholder="User ID"
+                    class="user-id-small"
+                >
+                <button id="submit-code" class="solve-btn">
+                    Submit Code
+                </button>
+            </div>
+
+            <div id="submission-result"></div>
+            <!-- AI EXPLANATION BOX -->
+            <div id="ai-explanation-box" class="ai-box" hidden>
+                <h3>✨ Gemini AI Error Explanation</h3>
+                <div id="ai-explanation-content"></div>
+            </div>
+        </section>
+
+        <!-- PAGE 3: SUBMISSIONS -->
+        <section id="submissions-page" hidden>
+            <h1 class="page-heading">My Submissions</h1>
+
+            <label for="user-id">Enter User ID</label>
+            <div class="user-search">
+                <input id="user-id" type="number" min="1"
+                       placeholder="Enter your user ID">
+                <button id="load-submissions" class="solve-btn">
+                    Load Submissions
+                </button>
+            </div>
+
+            <div id="submissions-container">
+                <p class="loading">Enter your User ID to view submissions.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
